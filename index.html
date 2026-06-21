@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Villa Market | Checklist Fresh Food</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+    --navy-900: #0B2A6B;
+    --navy-700: #14409E;
+    --red-500: #E2231C;
+    --red-600: #B81B16;
+    --green-600: #1F9D55;
+    --cream-50: #F5F6FA;
+    --card-bg: #FFFFFF;
+    --ink-800: #26303D;
+    --ink-500: #6B7686;
+    --line: #E7E1D4;
+
+    --dairy: #5B8DBE;
+    --meat: #B5483D;
+    --delica: #C97B3D;
+    --sushi: #2F7A78;
+    --bakery: #B07D3A;
+    --produce: #4C9A5B;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--cream-50);
+    color: var(--ink-800);
+    margin: 0;
+    padding: 0;
+    padding-bottom: 48px;
+}
+
+/* ===== Sticky header ===== */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(165deg, var(--navy-900) 0%, var(--navy-700) 100%);
+    color: white;
+    padding: 16px 16px 0 16px;
+    box-shadow: 0 6px 16px rgba(10, 37, 64, 0.18);
+    border-bottom: 3px solid var(--red-500);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.brand-row { display: flex; align-items: center; gap: 11px; min-width: 0; }
+
+.brand-mark { flex-shrink: 0; }
+.brand-mark svg { display: block; width: 38px; height: 38px; }
+
+.brand-copy { min-width: 0; }
+
+.brand-name {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+    letter-spacing: 0.5px;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.brand-tagline {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #FF8A80;
+    margin: 3px 0 0 0;
+}
+
+.today-date-line {
+    font-size: 12px;
+    margin: 10px auto 0 auto;
+    max-width: 800px;
+    color: #B9C4D4;
+}
+
+/* Overall gauge */
+.gauge-wrap {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.gauge-svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+
+.gauge-track { fill: none; stroke: rgba(255,255,255,0.15); stroke-width: 6; }
+
+.gauge-circle {
+    fill: none;
+    stroke: var(--red-500);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 163.36;
+    stroke-dashoffset: 163.36;
+    transition: stroke-dashoffset 0.5s ease, stroke 0.5s ease;
+}
+
+.gauge-circle.mid { stroke: var(--navy-700); }
+.gauge-circle.high { stroke: var(--green-600); }
+
+.gauge-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.gauge-inner { position: relative; width: 64px; height: 64px; }
+
+.gauge-fraction {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #B9C4D4;
+}
+
+/* Tabs */
+.tabs-container {
+    overflow-x: auto;
+    display: flex;
+    scrollbar-width: none;
+    padding: 14px 0 10px 0;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.tabs-container::-webkit-scrollbar { display: none; }
+
+.tabs { display: flex; gap: 8px; padding: 0 16px; }
+
+.tab-btn {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #E2E8F0;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    border-radius: 20px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.tab-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.tab-btn.active {
+    background-color: var(--red-500);
+    color: #FFFFFF;
+    border-color: var(--red-500);
+    box-shadow: 0 2px 6px rgba(226, 35, 28, 0.45);
+}
+
+/* ===== Layout ===== */
+.container { max-width: 800px; margin: 0 auto; padding: 16px; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dept-panel {
+    background: var(--card-bg);
+    padding: 20px 16px;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(10,37,64,0.05);
+    border: 1px solid var(--line);
+}
+
+/* ===== Overview dashboard ===== */
+.overview-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 10px;
+}
+
+.overview-head h2 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    color: var(--navy-900);
+    margin: 0;
+}
+
+#today-date {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-500);
+}
+
+.reset-all-btn {
+    background: transparent;
+    border: 1px solid var(--red-500);
+    color: var(--red-500);
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.reset-all-btn:active { background: rgba(217,56,58,0.08); }
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.overview-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.overview-card:active { transform: scale(0.98); }
+
+.ov-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+
+.ov-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.ov-icon svg { width: 17px; height: 17px; }
+
+.ov-card-top span.ov-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-800);
+    line-height: 1.25;
+}
+
+.ov-frac {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--navy-900);
+    margin-bottom: 6px;
+}
+
+.ov-progress-container {
+    background-color: #EEE9DC;
+    border-radius: 8px;
+    height: 7px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.ov-progress-bar { height: 100%; width: 0%; border-radius: 8px; transition: width 0.4s ease; }
+
+.ov-time {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-500);
+}
+
+/* ===== Department header ===== */
+.dept-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+}
+
+.dept-title-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.dept-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.dept-icon svg { width: 21px; height: 21px; }
+
+.dept-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--navy-900);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.dept-meta-line {
+    margin: 2px 0 0 0;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-500);
+}
+
+.progress-wrapper { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+
+.progress-fraction { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--navy-900); }
+
+.progress-container {
+    background-color: #EEE9DC;
+    border-radius: 10px;
+    height: 10px;
+    width: 110px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--red-500), var(--green-600));
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* Section titles */
+.section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy-900);
+    background-color: #F1ECE0;
+    padding: 8px 12px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--accent-line, var(--red-500));
+    border-radius: 0 6px 6px 0;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.checklist-group { margin-bottom: 6px; }
+
+.checklist-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: background 0.2s ease;
+    border-radius: 6px;
+}
+
+.checklist-item:hover { background-color: #FBF9F3; }
+
+.checklist-item input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin-right: 13px;
+    margin-top: 1px;
+    cursor: pointer;
+    flex-shrink: 0;
+    accent-color: var(--green-600);
+}
+
+.checklist-item span {
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--ink-800);
+}
+
+.checklist-item.checked { background-color: #F0FAF3; }
+.checklist-item.checked span { text-decoration: line-through; color: var(--ink-500); }
+
+/* Footer fields */
+.dept-footer { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+
+.footer-field { display: flex; flex-direction: column; gap: 5px; }
+
+.footer-field span {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-500);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.footer-field input, .footer-field textarea {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--ink-800);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--cream-50);
+    resize: vertical;
+}
+
+.footer-field input:focus, .footer-field textarea:focus {
+    outline: 2px solid var(--red-500);
+    outline-offset: 1px;
+}
+
+.actions-bar { display: flex; justify-content: flex-end; margin-top: 18px; }
+
+.reset-btn {
+    background-color: var(--red-500);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 4px 6px rgba(217, 56, 58, 0.2);
+    transition: all 0.2s ease;
+    width: 100%;
+    text-align: center;
+}
+
+.reset-btn:active { transform: scale(0.98); background-color: #BD2D30; }
+
+/* ===== History tab ===== */
+.history-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 10px;
+}
+
+.history-head h2 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    color: var(--navy-900);
+    margin: 0;
+}
+
+.history-filter-row { margin-bottom: 14px; }
+
+#history-filter-dept {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--cream-50);
+    color: var(--ink-800);
+    width: 100%;
+}
+
+.history-empty {
+    font-size: 13.5px;
+    color: var(--ink-500);
+    padding: 30px 10px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.history-date-heading {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-500);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 18px 0 8px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+}
+
+.history-date-heading:first-child { margin-top: 0; }
+
+.history-card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    background: var(--card-bg);
+}
+
+.history-card summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.history-card summary::-webkit-details-marker { display: none; }
+
+.hist-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+.hist-dept { font-size: 13.5px; font-weight: 700; color: var(--ink-800); flex: 1; min-width: 0; }
+
+.hist-frac { font-family: var(--font-mono); font-size: 12.5px; color: var(--navy-900); font-weight: 600; }
+
+.hist-time { font-family: var(--font-mono); font-size: 11px; color: var(--ink-500); }
+
+.history-detail { padding: 0 13px 14px 13px; }
+
+.history-progress { background: #EEE9DC; border-radius: 8px; height: 6px; overflow: hidden; margin-bottom: 11px; }
+
+.history-progress-bar { height: 100%; }
+
+.hist-field { font-size: 13px; color: var(--ink-800); margin: 0 0 7px 0; line-height: 1.5; }
+
+.hist-items { list-style: none; padding: 0; margin: 9px 0 0 0; display: flex; flex-direction: column; gap: 4px; }
+
+.hist-items li { font-size: 12.5px; padding: 6px 9px; border-radius: 6px; background: var(--cream-50); line-height: 1.4; }
+
+.hist-items li.done { color: var(--ink-800); }
+
+.hist-items li.missed { color: var(--red-600); font-weight: 600; }
+
+@media (min-width: 576px) {
+    .reset-btn { width: auto; }
+    .brand-name { font-size: 25px; }
+    .dept-title { font-size: 20px; }
+    .progress-container { width: 150px; }
+    .overview-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="sticky-header">
+    <div class="header-top">
+        <div class="brand-row">
+            <div class="brand-mark">
+                <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="10" fill="#E2231C"></rect>
+                    <path d="M10.5 11.5 L20 27 L29.5 11.5" stroke="#FFFFFF" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </div>
+            <div class="brand-copy">
+                <p class="brand-name">VILLA MARKET</p>
+                <p class="brand-tagline">Checklist Fresh Food</p>
+            </div>
+        </div>
+        <div class="gauge-wrap">
+            <div class="gauge-inner">
+                <svg class="gauge-svg" viewBox="0 0 60 60">
+                    <circle class="gauge-track" cx="30" cy="30" r="26"></circle>
+                    <circle class="gauge-circle" id="gauge-circle" cx="30" cy="30" r="26"></circle>
+                </svg>
+                <div class="gauge-center" id="gauge-percent">0%</div>
+            </div>
+            <span class="gauge-fraction" id="gauge-fraction">0/0 งาน</span>
+        </div>
+    </div>
+    <p id="today-date" class="today-date-line">&nbsp;</p>
+
+    <div class="tabs-container">
+        <div class="tabs">
+            <button class="tab-btn active" data-dept="overview" onclick="activateTab('overview', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                <span>ภาพรวม</span>
+            </button>
+            <button class="tab-btn" data-dept="history" onclick="activateTab('history', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2"></path><path d="M9 3h6"></path></svg>
+                <span>ประวัติ</span>
+            </button>
+            <button class="tab-btn" data-dept="dairy" onclick="activateTab('dairy', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 L12 4 L21 18 Z"></path><circle cx="11" cy="13" r="1" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+                <span>นมชีส</span>
+            </button>
+            <button class="tab-btn" data-dept="meat" onclick="activateTab('meat', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c4-5 12-5 16 0-4 5-12 5-16 0z"></path><path d="M18.5 12l3-2.4v4.8z"></path><circle cx="7" cy="11.3" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+                <span>เนื้อ/ซีฟู้ด</span>
+            </button>
+            <button class="tab-btn" data-dept="delica" onclick="activateTab('delica', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5a8 8 0 0 0 16 0"></path><path d="M3.5 12.5h17"></path><path d="M9 4.5c0 1-1 1.3-1 2.3s1 1.3 1 2.3"></path><path d="M14.5 4.5c0 1-1 1.3-1 2.3s1 1.3 1 2.3"></path></svg>
+                <span>เดลิก้า</span>
+            </button>
+            <button class="tab-btn" data-dept="sushi" onclick="activateTab('sushi', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>ซูชิ</span>
+            </button>
+            <button class="tab-btn" data-dept="bakery" onclick="activateTab('bakery', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14.5c0-5.5 4-9.7 8.6-9.7 1.4 0 2.7.3 3.7 1-1.9.6-3.2 2.1-3.6 4 1 0 2.3.5 2.8 1.5-1.4 0-2.8 1-3.2 2.4 1 0 1.9.8 1.9 1.9-3 .6-7.2.1-10.2-1.1z"></path></svg>
+                <span>เบเกอรี่</span>
+            </button>
+            <button class="tab-btn" data-dept="produce" onclick="activateTab('produce', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C3 12 8 4 19 4c0 11-8 16-15 15z"></path><path d="M6.5 17.5C10 13 13.5 9 18 5"></path></svg>
+                <span>ผักผลไม้</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- ภาพรวม -->
+    <div id="overview" class="tab-content active">
+        <div class="overview-head">
+            <div>
+                <h2>สรุปความคืบหน้าทุกแผนก</h2>
+            </div>
+            <button class="reset-all-btn" onclick="resetAllConfirmed()">Reset ทั้งหมด</button>
+        </div>
+        <div class="overview-grid">
+            <div class="overview-card" onclick="activateTab('dairy')">
+                <div class="ov-card-top">
+                    <div class="ov-icon" style="background:rgba(91,141,190,0.15); color:var(--dairy);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 L12 4 L21 18 Z"></path><circle cx="11" cy="13" r="1" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+                    </div>
+                    <span class="ov-name">แผนกนมชีส</span>
+                </div>
+                <div class="ov-frac" id="ov-frac-dairy">0/10</div>
+                <div class="ov-progress-container"><div class="ov-progress-bar" id="ov-bar-dairy" style="background:var(--dairy);"></div></div>
+                <div class="ov-time">อัปเดต: <span id="ov-time-dairy">—</span></div>
+            </div>
+
+            <div class="overview-card" onclick="activateTab('meat')">
+                <div class="ov-card-top">
+                    <div class="ov-icon" style="background:rgba(181,72,61,0.15); color:var(--meat);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c4-5 12-5 16 0-4 5-12 5-16 0z"></path><path d="M18.5 12l3-2.4v4.8z"></path><circle cx="7" cy="11.3" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+                    </div>
+                    <span class="ov-name">แผนกเนื้อ/ซีฟู้ด</span>
+                </div>
+                <div class="ov-frac" id="ov-frac-meat">0/11</div>
+                <div class="ov-progress-container"><div class="ov-progress-bar" id="ov-bar-meat" style="background:var(--meat);"></div></div>
+                <div class="ov-time">อัปเดต: <span id="ov-time-meat">—</span></div>
+            </div>
+
+            <div class="overview-card" onclick="activateTab('delica')">
+                <div class="ov-card-top">
+                    <div class="ov-icon" style="background:rgba(201,123,61,0.15); color:var(--delica);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5a8 8 0 0 0 16 0"></path><path d="M3.5 12.5h17"></path><path d="M9 4.5c0 1-1 1.3-1 2.3s1 1.3 1 2.3"></path><path d="M14.5 4.5c0 1-1 1.3-1 2.3s1 1.3 1 2.3"></path></svg>
+                    </div>
+                    <span class="ov-name">แผนกเดลิก้า</span>
+                </div>
+                <div class="ov-frac" id="ov-frac-delica">0/10</div>
+                <div class="ov-progress-container"><div class="ov-progress-bar" id="ov-bar-delica" style="background:var(--delica);"></div></div>
+                <div class="ov-time">อัปเดต: <span id="ov-time-delica">—</span></div>
+            </div>
+
+            <div class="overview-card" onclick="activateTab('sushi')">
+                <div class="ov-card-top">
+                    <div class="ov-icon" style="background:rgba(47,122,120,0.15); color:var(--sushi);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                    <span class="ov-name">แผนกซูชิ</span>
+                </div>
+                <div class="ov-frac" id="ov-frac-sushi">0/9</div>
+                <div class="ov-progress-container"><div class="ov-progress-bar" id="ov-bar-sushi" style="background:var(--sushi);"></div></div>
+                <div class="ov-time">อัปเดต: <span id="ov-time-sushi">—</span></div>
+            </div>
+
+            <div class="overview-card" onclick="activateTab('bakery')">
+                <div class="ov-card-top">
+                    <div class="ov-icon" style="background:rgba(176,125,58,0.15); color:var(--bakery);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14.5c0-5.5 4-9.7 8.6-9.7 1.4 0 2.7.3 3.7 1-1.9.6-3.2 2.1-3.6 4 1 0 2.3.5 2.8 1.5-1.4 0-2.8 1-3.2 2.4 1 0 1.9.8 1.9 1.9-3 .6-7.2.1-10.2-1.1z"></path></svg>
+                    </div>
+                    <span class="ov-name">แผนกเบเกอรี่</span>
+                </div>
+                <div class="ov-frac" id="ov-frac-bakery">0/10</div>
+                <div class="ov-progress-container"><div class="ov-progress-bar" id="ov-bar-bakery" style="background:var(--bakery);"></div></div>
+                <div class="ov-time">อัปเดต: <span id="ov-time-bakery">—</span></div>
+            </div>
+
+            <div class="overview-card" onclick="activateTab('produce')">
+                <div class="ov-card-top">
+                    <div class="ov-icon" style="background:rgba(76,154,91,0.15); color:var(--produce);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C3 12 8 4 19 4c0 11-8 16-15 15z"></path><path d="M6.5 17.5C10 13 13.5 9 18 5"></path></svg>
+                    </div>
+                    <span class="ov-name">แผนกผักผลไม้</span>
+                </div>
+                <div class="ov-frac" id="ov-frac-produce">0/10</div>
+                <div class="ov-progress-container"><div class="ov-progress-bar" id="ov-bar-produce" style="background:var(--produce);"></div></div>
+                <div class="ov-time">อัปเดต: <span id="ov-time-produce">—</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ประวัติ -->
+    <div id="history" class="tab-content">
+        <div class="dept-panel">
+            <div class="history-head">
+                <h2>บันทึกย้อนหลัง</h2>
+                <button class="reset-all-btn" onclick="clearHistoryConfirmed()">ล้างประวัติทั้งหมด</button>
+            </div>
+            <div class="history-filter-row">
+                <select id="history-filter-dept" onchange="renderHistory()">
+                    <option value="all">ทุกแผนก</option>
+                    <option value="dairy">แผนกนมชีส</option>
+                    <option value="meat">แผนกเนื้อ/ซีฟู้ด</option>
+                    <option value="delica">แผนกเดลิก้า</option>
+                    <option value="sushi">แผนกซูชิ</option>
+                    <option value="bakery">แผนกเบเกอรี่</option>
+                    <option value="produce">แผนกผักผลไม้</option>
+                </select>
+            </div>
+            <div id="history-empty" class="history-empty" style="display:none;">ยังไม่มีบันทึกย้อนหลัง — ระบบจะบันทึกอัตโนมัติทุกครั้งที่กด Reset หรือเมื่อขึ้นวันใหม่</div>
+            <div id="history-list" class="history-list"></div>
+        </div>
+    </div>
+
+    <!-- แผนกนมชีส -->
+    <div id="dairy" class="tab-content">
+        <div class="dept-panel">
+            <div class="dept-header">
+                <div class="dept-title-group">
+                    <div class="dept-icon" style="background:rgba(91,141,190,0.15); color:var(--dairy);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 L12 4 L21 18 Z"></path><circle cx="11" cy="13" r="1" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+                    </div>
+                    <div>
+                        <h2 class="dept-title">แผนกนมชีส</h2>
+                        <p class="dept-meta-line">อัปเดตล่าสุด: <span id="time-dairy">—</span></p>
+                    </div>
+                </div>
+                <div class="progress-wrapper">
+                    <span class="progress-fraction" id="frac-dairy">0/10</span>
+                    <div class="progress-container"><div class="progress-bar" id="progress-dairy"></div></div>
+                </div>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--dairy);">หน้าร้านและความสะอาด</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="d1" onchange="updateProgress('dairy')"> <span>ตรวจเช็คและบันทึกอุณหภูมิตู้แช่เย็น (Dairy Showcase) ให้อยู่ในเกณฑ์มาตรฐาน</span></label>
+                <label class="checklist-item"><input type="checkbox" id="d2" onchange="updateProgress('dairy')"> <span>ทำความสะอาดกระจกตู้ ชั้นวาง และเช็ดคราบน้ำนม/โยเกิร์ตที่เลอะบนชั้น</span></label>
+                <label class="checklist-item"><input type="checkbox" id="d3" onchange="updateProgress('dairy')"> <span>ตรวจสอบวันหมดอายุสินค้าหน้าชั้น (FEFO) คัดแยกสินค้าที่ใกล้หมดอายุออก</span></label>
+                <label class="checklist-item"><input type="checkbox" id="d4" onchange="updateProgress('dairy')"> <span>จัดเรียงสินค้า ดึงหน้าเผชิญให้เต็ม และตรวจเช็คป้ายราคาให้ตรงกับตัวสินค้า</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--dairy);">คลังสินค้าและหลังร้าน</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="d5" onchange="updateProgress('dairy')"> <span>ตรวจเช็คความสะอาดและอุณหภูมิห้องเย็นหลังร้าน (Walk-in Cold Room)</span></label>
+                <label class="checklist-item"><input type="checkbox" id="d6" onchange="updateProgress('dairy')"> <span>จัดระเบียบสินค้าในห้องเย็น แยกประเภทบนพาเลท ไม่วางสินค้าติดผนังหรือพื้นโดยตรง</span></label>
+                <label class="checklist-item"><input type="checkbox" id="d7" onchange="updateProgress('dairy')"> <span>ตรวจสอบสินค้าค้างสต็อก (Backstock) เพื่อนำออกไปเติมหน้าร้านก่อนเปิดกล่องใหม่</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--dairy);">คุณภาพและความปลอดภัยอาหาร</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="d8" onchange="updateProgress('dairy')"> <span>ตรวจสอบบันทึกอุณหภูมิตู้แช่ทุก 4 ชั่วโมงตามมาตรฐาน HACCP</span></label>
+                <label class="checklist-item"><input type="checkbox" id="d9" onchange="updateProgress('dairy')"> <span>ตรวจสอบสินค้าที่ลูกค้าส่งคืนและแยกเก็บรอการตรวจสอบ ไม่นำกลับขึ้นชั้น</span></label>
+                <label class="checklist-item"><input type="checkbox" id="d10" onchange="updateProgress('dairy')"> <span>สุ่มตรวจบรรจุภัณฑ์สินค้าว่าไม่มีรอยบุบ บวม หรือฉีกขาด</span></label>
+            </div>
+
+            <div class="dept-footer">
+                <label class="footer-field">
+                    <span>ผู้ตรวจสอบประจำวัน</span>
+                    <input type="text" id="insp-dairy" placeholder="ชื่อผู้ตรวจสอบ" oninput="saveField('insp-dairy')">
+                </label>
+                <label class="footer-field">
+                    <span>หมายเหตุ / สิ่งที่ต้องติดตาม</span>
+                    <textarea id="note-dairy" rows="2" placeholder="บันทึกปัญหาที่พบ..." oninput="saveField('note-dairy')"></textarea>
+                </label>
+            </div>
+
+            <div class="actions-bar">
+                <button class="reset-btn" onclick="resetChecklist('dairy')">Reset วันใหม่</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- แผนกเนื้อและซีฟู้ด -->
+    <div id="meat" class="tab-content">
+        <div class="dept-panel">
+            <div class="dept-header">
+                <div class="dept-title-group">
+                    <div class="dept-icon" style="background:rgba(181,72,61,0.15); color:var(--meat);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c4-5 12-5 16 0-4 5-12 5-16 0z"></path><path d="M18.5 12l3-2.4v4.8z"></path><circle cx="7" cy="11.3" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+                    </div>
+                    <div>
+                        <h2 class="dept-title">แผนกเนื้อและซีฟู้ด</h2>
+                        <p class="dept-meta-line">อัปเดตล่าสุด: <span id="time-meat">—</span></p>
+                    </div>
+                </div>
+                <div class="progress-wrapper">
+                    <span class="progress-fraction" id="frac-meat">0/11</span>
+                    <div class="progress-container"><div class="progress-bar" id="progress-meat"></div></div>
+                </div>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--meat);">หน้าร้านและความสะอาด</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="m1" onchange="updateProgress('meat')"> <span>ตรวจเช็คอุณหภูมิตู้แช่แข็ง และตู้ Chill เนื้อสัตว์สดให้อยู่ในเกณฑ์ปลอดภัย</span></label>
+                <label class="checklist-item"><input type="checkbox" id="m2" onchange="updateProgress('meat')"> <span>ตรวจสอบความสดและสีสันของเนื้อสัตว์ ขจัดส่วนที่มีสีเปลี่ยนหรือแห้งกระด้าง</span></label>
+                <label class="checklist-item"><input type="checkbox" id="m3" onchange="updateProgress('meat')"> <span>ล้างทำความสะอาดและฉีดน้ำยาฆ่าเชื้อที่เขียง มีด เครื่องสไลด์เนื้อ และเครื่องบด</span></label>
+                <label class="checklist-item"><input type="checkbox" id="m4" onchange="updateProgress('meat')"> <span>ทำความสะอาดตู้กระจกโชว์หน้าร้าน ไม่มีคราบเลือดหรือน้ำคาวปลา</span></label>
+                <label class="checklist-item"><input type="checkbox" id="m5" onchange="updateProgress('meat')"> <span>เช็คป้ายราคาสินค้า ป้ายบอกแหล่งที่มา (Origin) และป้ายลดราคาให้ถูกต้องชัดเจน</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--meat);">คลังสินค้าและหลังร้าน</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="m6" onchange="updateProgress('meat')"> <span>ตรวจเช็คสินค้าในห้องแช่แข็งหลังร้าน (Walk-in Freezer) และห้องเตรียมเนื้อสัตว์</span></label>
+                <label class="checklist-item"><input type="checkbox" id="m7" onchange="updateProgress('meat')"> <span>ตรวจสอบระบบระบายน้ำทิ้ง (Floor Drain) ในห้องเตรียมงาน ไม่ให้มีเศษเนื้ออุดตัน</span></label>
+                <label class="checklist-item"><input type="checkbox" id="m8" onchange="updateProgress('meat')"> <span>ตรวจสอบและบันทึกยอดสินค้าตัดจ่าย/สินค้าเสียหาย (Wastage) ประจำวัน</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--meat);">คุณภาพและความปลอดภัยอาหาร</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="m9" onchange="updateProgress('meat')"> <span>ตรวจสอบใบรับรองแหล่งที่มาของอาหารทะเล (Traceability) ให้ครบถ้วน</span></label>
+                <label class="checklist-item"><input type="checkbox" id="m10" onchange="updateProgress('meat')"> <span>ตรวจวัดและบันทึกอุณหภูมิแกนกลางเนื้อสัตว์ก่อนนำเข้าตู้โชว์</span></label>
+                <label class="checklist-item"><input type="checkbox" id="m11" onchange="updateProgress('meat')"> <span>ตรวจสอบพนักงานสวมและเปลี่ยนถุงมือทุกครั้งที่สัมผัสเนื้อดิบสลับกับเนื้อสุก</span></label>
+            </div>
+
+            <div class="dept-footer">
+                <label class="footer-field">
+                    <span>ผู้ตรวจสอบประจำวัน</span>
+                    <input type="text" id="insp-meat" placeholder="ชื่อผู้ตรวจสอบ" oninput="saveField('insp-meat')">
+                </label>
+                <label class="footer-field">
+                    <span>หมายเหตุ / สิ่งที่ต้องติดตาม</span>
+                    <textarea id="note-meat" rows="2" placeholder="บันทึกปัญหาที่พบ..." oninput="saveField('note-meat')"></textarea>
+                </label>
+            </div>
+
+            <div class="actions-bar">
+                <button class="reset-btn" onclick="resetChecklist('meat')">Reset วันใหม่</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- แผนกเดลิก้า -->
+    <div id="delica" class="tab-content">
+        <div class="dept-panel">
+            <div class="dept-header">
+                <div class="dept-title-group">
+                    <div class="dept-icon" style="background:rgba(201,123,61,0.15); color:var(--delica);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5a8 8 0 0 0 16 0"></path><path d="M3.5 12.5h17"></path><path d="M9 4.5c0 1-1 1.3-1 2.3s1 1.3 1 2.3"></path><path d="M14.5 4.5c0 1-1 1.3-1 2.3s1 1.3 1 2.3"></path></svg>
+                    </div>
+                    <div>
+                        <h2 class="dept-title">แผนกเดลิก้า</h2>
+                        <p class="dept-meta-line">อัปเดตล่าสุด: <span id="time-delica">—</span></p>
+                    </div>
+                </div>
+                <div class="progress-wrapper">
+                    <span class="progress-fraction" id="frac-delica">0/10</span>
+                    <div class="progress-container"><div class="progress-bar" id="progress-delica"></div></div>
+                </div>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--delica);">หน้าร้านและความสะอาด</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="de1" onchange="updateProgress('delica')"> <span>ตรวจเช็คความสะอาดตู้อุ่นร้อน และอุณหภูมิของอาหารพร้อมทานให้อยู่ในเกณฑ์ปลอดภัย</span></label>
+                <label class="checklist-item"><input type="checkbox" id="de2" onchange="updateProgress('delica')"> <span>ทำความสะอาดพื้นที่เคาน์เตอร์บริการ จุดวางช้อนส้อม และขวดเครื่องปรุง</span></label>
+                <label class="checklist-item"><input type="checkbox" id="de3" onchange="updateProgress('delica')"> <span>ตรวจสอบและเช็ดคราบไขมันบนกระจกตู้อาหารและป้ายเมนูประจำวัน</span></label>
+                <label class="checklist-item"><input type="checkbox" id="de4" onchange="updateProgress('delica')"> <span>พนักงานทุกคนต้องแต่งกายตามมาตรฐานสุขอนามัย (หมวกคลุมผม ผ้ากันเปื้อน ถุงมือ)</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--delica);">คลังสินค้าและหลังร้าน</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="de5" onchange="updateProgress('delica')"> <span>ตรวจเช็ควัตถุดิบและเครื่องปรุงในตู้แช่หลังร้าน ยึดหลัก FIFO ในการนำมาใช้</span></label>
+                <label class="checklist-item"><input type="checkbox" id="de6" onchange="updateProgress('delica')"> <span>ทำความสะอาดเตาอบ เตาแก๊ส หรือเครื่องครัวหลังเสร็จสิ้นรอบการทำอาหาร</span></label>
+                <label class="checklist-item"><input type="checkbox" id="de7" onchange="updateProgress('delica')"> <span>ตรวจสอบการจัดเก็บภาชนะ อุปกรณ์ประกอบอาหารในที่แห้งและสูงจากพื้น</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--delica);">คุณภาพและความปลอดภัยอาหาร</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="de8" onchange="updateProgress('delica')"> <span>ตรวจวัดอุณหภูมิอาหารพร้อมทานทุก 2 ชั่วโมง (Hot Hold ≥60°C)</span></label>
+                <label class="checklist-item"><input type="checkbox" id="de9" onchange="updateProgress('delica')"> <span>บันทึกเวลาการผลิตและเวลาหมดอายุของอาหารปรุงสำเร็จแต่ละชุด</span></label>
+                <label class="checklist-item"><input type="checkbox" id="de10" onchange="updateProgress('delica')"> <span>ตรวจสอบการแยกเขียงและอุปกรณ์สำหรับอาหารดิบและอาหารปรุงสุกอย่างเคร่งครัด</span></label>
+            </div>
+
+            <div class="dept-footer">
+                <label class="footer-field">
+                    <span>ผู้ตรวจสอบประจำวัน</span>
+                    <input type="text" id="insp-delica" placeholder="ชื่อผู้ตรวจสอบ" oninput="saveField('insp-delica')">
+                </label>
+                <label class="footer-field">
+                    <span>หมายเหตุ / สิ่งที่ต้องติดตาม</span>
+                    <textarea id="note-delica" rows="2" placeholder="บันทึกปัญหาที่พบ..." oninput="saveField('note-delica')"></textarea>
+                </label>
+            </div>
+
+            <div class="actions-bar">
+                <button class="reset-btn" onclick="resetChecklist('delica')">Reset วันใหม่</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- แผนกซูชิ -->
+    <div id="sushi" class="tab-content">
+        <div class="dept-panel">
+            <div class="dept-header">
+                <div class="dept-title-group">
+                    <div class="dept-icon" style="background:rgba(47,122,120,0.15); color:var(--sushi);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                    <div>
+                        <h2 class="dept-title">แผนกซูชิ</h2>
+                        <p class="dept-meta-line">อัปเดตล่าสุด: <span id="time-sushi">—</span></p>
+                    </div>
+                </div>
+                <div class="progress-wrapper">
+                    <span class="progress-fraction" id="frac-sushi">0/9</span>
+                    <div class="progress-container"><div class="progress-bar" id="progress-sushi"></div></div>
+                </div>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--sushi);">หน้าร้านและความสะอาด</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="s1" onchange="updateProgress('sushi')"> <span>ตรวจสอบความสะอาดของตู้โชว์ซูชิหน้าร้าน และอุณหภูมิที่เหมาะสมสำหรับรักษาความสด</span></label>
+                <label class="checklist-item"><input type="checkbox" id="s2" onchange="updateProgress('sushi')"> <span>ตรวจเช็คป้ายราคา และเวลาการผลิต (Time Stamp) บนกล่องสินค้าอย่างเข้มงวด</span></label>
+                <label class="checklist-item"><input type="checkbox" id="s3" onchange="updateProgress('sushi')"> <span>จัดเตรียมและทำความสะอาดจุดบริการเครื่องเคียง (โชยุ, วาซาบิ, ตะเกียบ)</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--sushi);">คลังสินค้าและหลังร้าน</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="s4" onchange="updateProgress('sushi')"> <span>ตรวจเช็คความสดของเนื้อปลาดิบ และวัตถุดิบอื่นๆ ในตู้แช่หลังร้าน</span></label>
+                <label class="checklist-item"><input type="checkbox" id="s5" onchange="updateProgress('sushi')"> <span>ล้างทำความสะอาดเครื่องหุงข้าวซูชิ มีดแล่ปลา และเสื่อม้วนซูชิ พร้อมฆ่าเชื้อทุกครั้ง</span></label>
+                <label class="checklist-item"><input type="checkbox" id="s6" onchange="updateProgress('sushi')"> <span>ตรวจสอบสต็อกบรรจุภัณฑ์ (กล่องซูชิ, ถ้วยน้ำจิ้ม) ในคลังสินค้าให้เพียงพอใช้งาน</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--sushi);">คุณภาพและความปลอดภัยอาหาร</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="s7" onchange="updateProgress('sushi')"> <span>ตรวจวัดค่าความเป็นกรด (pH) ของข้าวซูชิให้อยู่ในเกณฑ์ปลอดภัย</span></label>
+                <label class="checklist-item"><input type="checkbox" id="s8" onchange="updateProgress('sushi')"> <span>ตรวจสอบ Time Stamp และนำสินค้าที่ครบ 4 ชั่วโมงออกจากชั้นจำหน่ายทันที</span></label>
+                <label class="checklist-item"><input type="checkbox" id="s9" onchange="updateProgress('sushi')"> <span>ตรวจสอบพนักงานแผนกซูชิผ่านการอบรมสุขอนามัยและสวมหมวกคลุมผมถูกต้อง</span></label>
+            </div>
+
+            <div class="dept-footer">
+                <label class="footer-field">
+                    <span>ผู้ตรวจสอบประจำวัน</span>
+                    <input type="text" id="insp-sushi" placeholder="ชื่อผู้ตรวจสอบ" oninput="saveField('insp-sushi')">
+                </label>
+                <label class="footer-field">
+                    <span>หมายเหตุ / สิ่งที่ต้องติดตาม</span>
+                    <textarea id="note-sushi" rows="2" placeholder="บันทึกปัญหาที่พบ..." oninput="saveField('note-sushi')"></textarea>
+                </label>
+            </div>
+
+            <div class="actions-bar">
+                <button class="reset-btn" onclick="resetChecklist('sushi')">Reset วันใหม่</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- แผนกเบเกอรี่ -->
+    <div id="bakery" class="tab-content">
+        <div class="dept-panel">
+            <div class="dept-header">
+                <div class="dept-title-group">
+                    <div class="dept-icon" style="background:rgba(176,125,58,0.15); color:var(--bakery);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14.5c0-5.5 4-9.7 8.6-9.7 1.4 0 2.7.3 3.7 1-1.9.6-3.2 2.1-3.6 4 1 0 2.3.5 2.8 1.5-1.4 0-2.8 1-3.2 2.4 1 0 1.9.8 1.9 1.9-3 .6-7.2.1-10.2-1.1z"></path></svg>
+                    </div>
+                    <div>
+                        <h2 class="dept-title">แผนกเบเกอรี่</h2>
+                        <p class="dept-meta-line">อัปเดตล่าสุด: <span id="time-bakery">—</span></p>
+                    </div>
+                </div>
+                <div class="progress-wrapper">
+                    <span class="progress-fraction" id="frac-bakery">0/10</span>
+                    <div class="progress-container"><div class="progress-bar" id="progress-bakery"></div></div>
+                </div>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--bakery);">หน้าร้านและความสะอาด</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="b1" onchange="updateProgress('bakery')"> <span>ปัดกวาดเช็ดถูเศษขนมปังบนชั้นวางตู้โชว์ และทำความสะอาดคราบครีมในตู้เค้ก</span></label>
+                <label class="checklist-item"><input type="checkbox" id="b2" onchange="updateProgress('bakery')"> <span>จัดเรียงขนมปังอบใหม่ขึ้นชั้น ดึงสินค้าที่ผลิตก่อนมาไว้ด้านหน้า</span></label>
+                <label class="checklist-item"><input type="checkbox" id="b3" onchange="updateProgress('bakery')"> <span>ตรวจสอบป้ายชื่อขนม ป้ายราคาสินค้า และข้อมูลสารก่อภูมิแพ้ให้ชัดเจน</span></label>
+                <label class="checklist-item"><input type="checkbox" id="b4" onchange="updateProgress('bakery')"> <span>คัดแยกสินค้าหมดอายุหรือแป้งเริ่มแห้งแข็งออกจากชั้นโชว์</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--bakery);">คลังสินค้าและหลังร้าน</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="b5" onchange="updateProgress('bakery')"> <span>ตรวจเช็คความสะอาดภายในตู้อบ ถาดอบ และเครื่องผสมแป้งหลังใช้งาน</span></label>
+                <label class="checklist-item"><input type="checkbox" id="b6" onchange="updateProgress('bakery')"> <span>ตรวจเช็คคลังเก็บแป้ง น้ำตาล เนย ปิดปากถุงให้มิดชิดเพื่อป้องกันแมลง</span></label>
+                <label class="checklist-item"><input type="checkbox" id="b7" onchange="updateProgress('bakery')"> <span>ตรวจสอบอุณหภูมิตู้แช่ไส้ขนมและแป้งโดว์แช่แข็งหลังร้าน</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--bakery);">คุณภาพและความปลอดภัยอาหาร</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="b8" onchange="updateProgress('bakery')"> <span>ตรวจสอบวันที่ผลิตและอายุการขายของขนมแต่ละชนิดให้ตรงกับป้าย</span></label>
+                <label class="checklist-item"><input type="checkbox" id="b9" onchange="updateProgress('bakery')"> <span>ทำความสะอาดและฆ่าเชื้อพื้นผิวโต๊ะแต่งหน้าเค้กก่อนเริ่มงานทุกวัน</span></label>
+                <label class="checklist-item"><input type="checkbox" id="b10" onchange="updateProgress('bakery')"> <span>ตรวจสอบสต็อกบรรจุภัณฑ์เค้ก กล่อง และริบบิ้นให้พร้อมใช้งาน</span></label>
+            </div>
+
+            <div class="dept-footer">
+                <label class="footer-field">
+                    <span>ผู้ตรวจสอบประจำวัน</span>
+                    <input type="text" id="insp-bakery" placeholder="ชื่อผู้ตรวจสอบ" oninput="saveField('insp-bakery')">
+                </label>
+                <label class="footer-field">
+                    <span>หมายเหตุ / สิ่งที่ต้องติดตาม</span>
+                    <textarea id="note-bakery" rows="2" placeholder="บันทึกปัญหาที่พบ..." oninput="saveField('note-bakery')"></textarea>
+                </label>
+            </div>
+
+            <div class="actions-bar">
+                <button class="reset-btn" onclick="resetChecklist('bakery')">Reset วันใหม่</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- แผนกผักผลไม้ -->
+    <div id="produce" class="tab-content">
+        <div class="dept-panel">
+            <div class="dept-header">
+                <div class="dept-title-group">
+                    <div class="dept-icon" style="background:rgba(76,154,91,0.15); color:var(--produce);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C3 12 8 4 19 4c0 11-8 16-15 15z"></path><path d="M6.5 17.5C10 13 13.5 9 18 5"></path></svg>
+                    </div>
+                    <div>
+                        <h2 class="dept-title">แผนกผักผลไม้</h2>
+                        <p class="dept-meta-line">อัปเดตล่าสุด: <span id="time-produce">—</span></p>
+                    </div>
+                </div>
+                <div class="progress-wrapper">
+                    <span class="progress-fraction" id="frac-produce">0/10</span>
+                    <div class="progress-container"><div class="progress-bar" id="progress-produce"></div></div>
+                </div>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--produce);">หน้าร้านและความสะอาด</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="p1" onchange="updateProgress('produce')"> <span>คัดแยกผักใบเหี่ยว บอบช้ำ หรือผลไม้เน่าเสียออกจากแท่นโชว์อย่างสม่ำเสมอ</span></label>
+                <label class="checklist-item"><input type="checkbox" id="p2" onchange="updateProgress('produce')"> <span>ทำความสะอาดชั้นวาง ขจัดเศษดิน เศษเปลือกหอมกระเทียม และคราบน้ำ</span></label>
+                <label class="checklist-item"><input type="checkbox" id="p3" onchange="updateProgress('produce')"> <span>ตรวจสอบระบบสเปรย์พ่นน้ำ หรือทำการพรมน้ำผักใบเขียวรักษาความสดตามรอบ</span></label>
+                <label class="checklist-item"><input type="checkbox" id="p4" onchange="updateProgress('produce')"> <span>ตรวจเช็คความถูกต้องของป้ายราคา ป้ายสินค้า และตาชั่งประจำจุด</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--produce);">คลังสินค้าและหลังร้าน</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="p5" onchange="updateProgress('produce')"> <span>ตรวจเช็คสินค้าในคลังห้องเย็น จัดเก็บแยกประเภทผัก/ผลไม้ให้ถูกต้อง</span></label>
+                <label class="checklist-item"><input type="checkbox" id="p6" onchange="updateProgress('produce')"> <span>ล้างทำความสะอาดตะกร้าใส่วัตถุดิบ อุปกรณ์แพ็คกิ้ง และอ่างล้างผักหลังร้าน</span></label>
+                <label class="checklist-item"><input type="checkbox" id="p7" onchange="updateProgress('produce')"> <span>ตรวจสต็อกสินค้าเพื่อเตรียมสั่งซื้อ (Order) สินค้าสดสำหรับวันถัดไป</span></label>
+            </div>
+
+            <div class="section-title" style="--accent-line: var(--produce);">คุณภาพและความปลอดภัยอาหาร</div>
+            <div class="checklist-group">
+                <label class="checklist-item"><input type="checkbox" id="p8" onchange="updateProgress('produce')"> <span>ตรวจสอบสารเคมีตกค้างหรือร่องรอยศัตรูพืชบนผักผลไม้ก่อนวางจำหน่าย</span></label>
+                <label class="checklist-item"><input type="checkbox" id="p9" onchange="updateProgress('produce')"> <span>บันทึกอุณหภูมิห้องเย็นผักผลไม้ทั้งรอบเช้าและรอบบ่าย</span></label>
+                <label class="checklist-item"><input type="checkbox" id="p10" onchange="updateProgress('produce')"> <span>ตรวจสอบใบส่งสินค้า (Invoice) ให้ตรงกับจำนวนสินค้าที่รับจริง</span></label>
+            </div>
+
+            <div class="dept-footer">
+                <label class="footer-field">
+                    <span>ผู้ตรวจสอบประจำวัน</span>
+                    <input type="text" id="insp-produce" placeholder="ชื่อผู้ตรวจสอบ" oninput="saveField('insp-produce')">
+                </label>
+                <label class="footer-field">
+                    <span>หมายเหตุ / สิ่งที่ต้องติดตาม</span>
+                    <textarea id="note-produce" rows="2" placeholder="บันทึกปัญหาที่พบ..." oninput="saveField('note-produce')"></textarea>
+                </label>
+            </div>
+
+            <div class="actions-bar">
+                <button class="reset-btn" onclick="resetChecklist('produce')">Reset วันใหม่</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const departments = ['dairy', 'meat', 'delica', 'sushi', 'bakery', 'produce'];
+
+    const DEPT_META = {
+        dairy:   { label: 'แผนกนมชีส',         color: 'var(--dairy)' },
+        meat:    { label: 'แผนกเนื้อ/ซีฟู้ด',    color: 'var(--meat)' },
+        delica:  { label: 'แผนกเดลิก้า',        color: 'var(--delica)' },
+        sushi:   { label: 'แผนกซูชิ',           color: 'var(--sushi)' },
+        bakery:  { label: 'แผนกเบเกอรี่',       color: 'var(--bakery)' },
+        produce: { label: 'แผนกผักผลไม้',       color: 'var(--produce)' }
+    };
+
+    window.onload = function() {
+        checkDateRollover();
+
+        departments.forEach(deptId => {
+            const deptDiv = document.getElementById(deptId);
+            const checkboxes = deptDiv.querySelectorAll('.checklist-group input[type="checkbox"]');
+
+            checkboxes.forEach(checkbox => {
+                if (localStorage.getItem(checkbox.id) === "true") {
+                    checkbox.checked = true;
+                    checkbox.closest('.checklist-item').classList.add('checked');
+                }
+            });
+
+            const insp = document.getElementById('insp-' + deptId);
+            if (insp) {
+                const v = localStorage.getItem('insp-' + deptId);
+                if (v) insp.value = v;
+            }
+            const note = document.getElementById('note-' + deptId);
+            if (note) {
+                const v = localStorage.getItem('note-' + deptId);
+                if (v) note.value = v;
+            }
+            const timeEl = document.getElementById('time-' + deptId);
+            if (timeEl) {
+                const t = localStorage.getItem('time-' + deptId);
+                timeEl.textContent = t || '—';
+            }
+
+            calculateProgress(deptId);
+        });
+
+        updateOverview();
+        setDateDisplay();
+        renderHistory();
+    };
+
+    function setDateDisplay() {
+        const el = document.getElementById('today-date');
+        if (!el) return;
+        try {
+            const today = new Date();
+            el.textContent = today.toLocaleDateString('th-TH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        } catch (e) {
+            el.textContent = '';
+        }
+    }
+
+    function activateTab(deptId, btn) {
+        const tabcontents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < tabcontents.length; i++) {
+            tabcontents[i].classList.remove("active");
+        }
+        const tablinks = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+
+        document.getElementById(deptId).classList.add("active");
+
+        if (deptId === 'history') renderHistory();
+
+        const tabBtn = btn || document.querySelector('.tab-btn[data-dept="' + deptId + '"]');
+        if (tabBtn) {
+            tabBtn.classList.add('active');
+            tabBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress(deptId) {
+        const deptDiv = document.getElementById(deptId);
+        const checkboxes = deptDiv.querySelectorAll('.checklist-group input[type="checkbox"]');
+
+        checkboxes.forEach(checkbox => {
+            const itemLabel = checkbox.closest('.checklist-item');
+            if (checkbox.checked) {
+                itemLabel.classList.add('checked');
+                localStorage.setItem(checkbox.id, "true");
+            } else {
+                itemLabel.classList.remove('checked');
+                localStorage.setItem(checkbox.id, "false");
+            }
+        });
+
+        const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        localStorage.setItem('time-' + deptId, now);
+        const timeEl = document.getElementById('time-' + deptId);
+        if (timeEl) timeEl.textContent = now;
+
+        calculateProgress(deptId);
+    }
+
+    function calculateProgress(deptId) {
+        const deptDiv = document.getElementById(deptId);
+        const checkboxes = deptDiv.querySelectorAll('.checklist-group input[type="checkbox"]');
+        let checkedCount = 0;
+        checkboxes.forEach(checkbox => { if (checkbox.checked) checkedCount++; });
+
+        const total = checkboxes.length;
+        const progressPercent = total > 0 ? (checkedCount / total) * 100 : 0;
+
+        const bar = document.getElementById('progress-' + deptId);
+        if (bar) bar.style.width = progressPercent + '%';
+
+        const frac = document.getElementById('frac-' + deptId);
+        if (frac) frac.textContent = checkedCount + '/' + total;
+
+        updateOverview();
+    }
+
+    function updateOverview() {
+        let grandChecked = 0, grandTotal = 0;
+
+        departments.forEach(deptId => {
+            const deptDiv = document.getElementById(deptId);
+            const checkboxes = deptDiv.querySelectorAll('.checklist-group input[type="checkbox"]');
+            let checked = 0;
+            checkboxes.forEach(cb => { if (cb.checked) checked++; });
+            const total = checkboxes.length;
+            grandChecked += checked;
+            grandTotal += total;
+
+            const percent = total > 0 ? (checked / total) * 100 : 0;
+            const ovBar = document.getElementById('ov-bar-' + deptId);
+            const ovFrac = document.getElementById('ov-frac-' + deptId);
+            const ovTime = document.getElementById('ov-time-' + deptId);
+            if (ovBar) ovBar.style.width = percent + '%';
+            if (ovFrac) ovFrac.textContent = checked + '/' + total;
+            if (ovTime) {
+                const t = localStorage.getItem('time-' + deptId);
+                ovTime.textContent = t || '—';
+            }
+        });
+
+        const overallPercent = grandTotal > 0 ? (grandChecked / grandTotal) * 100 : 0;
+        setGauge(overallPercent, grandChecked, grandTotal);
+    }
+
+    function setGauge(percent, checked, total) {
+        const circle = document.getElementById('gauge-circle');
+        const circumference = 2 * Math.PI * 26;
+        const offset = circumference * (1 - percent / 100);
+        circle.style.strokeDashoffset = offset;
+
+        document.getElementById('gauge-percent').textContent = Math.round(percent) + '%';
+        document.getElementById('gauge-fraction').textContent = checked + '/' + total + ' งาน';
+
+        circle.classList.remove('mid', 'high');
+        if (percent >= 80) circle.classList.add('high');
+        else if (percent >= 40) circle.classList.add('mid');
+    }
+
+    function saveField(id) {
+        const el = document.getElementById(id);
+        if (el) localStorage.setItem(id, el.value);
+    }
+
+    function resetChecklist(deptId) {
+        if (confirm("บันทึกรายการวันนี้ลงประวัติ และรีเซ็ตแผนกนี้เพื่อเริ่มวันใหม่ใช่หรือไม่?")) {
+            archiveDepartment(deptId, dateKey());
+            clearDepartment(deptId);
+            calculateProgress(deptId);
+            renderHistory();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function resetAllConfirmed() {
+        if (confirm("บันทึกรายการวันนี้ทุกแผนกลงประวัติ และรีเซ็ตทั้งหมดเพื่อเริ่มวันใหม่ใช่หรือไม่?")) {
+            const today = dateKey();
+            departments.forEach(deptId => {
+                archiveDepartment(deptId, today);
+                clearDepartment(deptId);
+                calculateProgress(deptId);
+            });
+            renderHistory();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function clearDepartment(deptId) {
+        const deptDiv = document.getElementById(deptId);
+        const checkboxes = deptDiv.querySelectorAll('.checklist-group input[type="checkbox"]');
+
+        checkboxes.forEach(checkbox => {
+            checkbox.checked = false;
+            checkbox.closest('.checklist-item').classList.remove('checked');
+            localStorage.setItem(checkbox.id, "false");
+        });
+
+        ['insp-' + deptId, 'note-' + deptId].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.value = '';
+                localStorage.removeItem(id);
+            }
+        });
+
+        localStorage.removeItem('time-' + deptId);
+        const timeEl = document.getElementById('time-' + deptId);
+        if (timeEl) timeEl.textContent = '—';
+    }
+
+    /* ===== Date rollover & history ===== */
+
+    function dateKey(d) {
+        d = d || new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+    }
+
+    function checkDateRollover() {
+        const today = dateKey();
+        const stored = localStorage.getItem('app-date');
+
+        if (stored && stored !== today) {
+            departments.forEach(deptId => {
+                archiveDepartment(deptId, stored);
+                clearDepartment(deptId);
+            });
+        }
+        localStorage.setItem('app-date', today);
+    }
+
+    function archiveDepartment(deptId, dateStr) {
+        const deptDiv = document.getElementById(deptId);
+        const checkboxes = deptDiv.querySelectorAll('.checklist-group input[type="checkbox"]');
+        let checked = 0;
+        const items = [];
+
+        checkboxes.forEach(checkbox => {
+            const label = checkbox.closest('.checklist-item').querySelector('span').textContent;
+            if (checkbox.checked) checked++;
+            items.push({ label: label, checked: checkbox.checked });
+        });
+
+        const total = checkboxes.length;
+        const inspectorEl = document.getElementById('insp-' + deptId);
+        const noteEl = document.getElementById('note-' + deptId);
+        const inspector = inspectorEl ? inspectorEl.value.trim() : '';
+        const note = noteEl ? noteEl.value.trim() : '';
+
+        // ไม่บันทึกประวัติถ้าวันนั้นยังไม่มีการติ๊กหรือกรอกข้อมูลใดๆ เลย
+        if (checked === 0 && !inspector && !note) return;
+
+        const timeStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+
+        const record = {
+            id: Date.now() + '-' + deptId + '-' + Math.random().toString(36).slice(2, 7),
+            date: dateStr,
+            time: timeStr,
+            dept: deptId,
+            checked: checked,
+            total: total,
+            inspector: inspector,
+            note: note,
+            items: items
+        };
+
+        let history = [];
+        try { history = JSON.parse(localStorage.getItem('history-log') || '[]'); } catch (e) { history = []; }
+        history.unshift(record);
+        if (history.length > 300) history = history.slice(0, 300);
+
+        try {
+            localStorage.setItem('history-log', JSON.stringify(history));
+        } catch (e) {
+            console.error('History storage failed', e);
+        }
+    }
+
+    function clearHistoryConfirmed() {
+        if (confirm("ต้องการลบบันทึกย้อนหลังทั้งหมดใช่หรือไม่? การลบนี้ไม่สามารถย้อนกลับได้")) {
+            localStorage.removeItem('history-log');
+            renderHistory();
+        }
+    }
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str == null ? '' : str;
+        return div.innerHTML;
+    }
+
+    function formatThaiDate(dateStr) {
+        try {
+            const d = new Date(dateStr + 'T00:00:00');
+            return d.toLocaleDateString('th-TH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        } catch (e) {
+            return dateStr;
+        }
+    }
+
+    function renderHistory() {
+        const listEl = document.getElementById('history-list');
+        const emptyEl = document.getElementById('history-empty');
+        if (!listEl) return;
+
+        let history = [];
+        try { history = JSON.parse(localStorage.getItem('history-log') || '[]'); } catch (e) { history = []; }
+
+        const filterSel = document.getElementById('history-filter-dept');
+        const filterVal = filterSel ? filterSel.value : 'all';
+        if (filterVal !== 'all') {
+            history = history.filter(r => r.dept === filterVal);
+        }
+
+        if (history.length === 0) {
+            listEl.innerHTML = '';
+            if (emptyEl) emptyEl.style.display = 'block';
+            return;
+        }
+        if (emptyEl) emptyEl.style.display = 'none';
+
+        history.sort((a, b) => {
+            if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+            return a.id < b.id ? 1 : -1;
+        });
+
+        let html = '';
+        let lastDate = null;
+
+        history.forEach(record => {
+            if (record.date !== lastDate) {
+                html += '<div class="history-date-heading">' + formatThaiDate(record.date) + '</div>';
+                lastDate = record.date;
+            }
+
+            const meta = DEPT_META[record.dept] || { label: record.dept, color: 'var(--ink-500)' };
+            const percent = record.total > 0 ? Math.round((record.checked / record.total) * 100) : 0;
+
+            const itemsHtml = (record.items || []).map(it =>
+                '<li class="' + (it.checked ? 'done' : 'missed') + '">' + (it.checked ? '\u2713 ' : '\u2715 ') + escapeHtml(it.label) + '</li>'
+            ).join('');
+
+            html += '' +
+                '<details class="history-card">' +
+                    '<summary>' +
+                        '<span class="hist-dot" style="background:' + meta.color + '"></span>' +
+                        '<span class="hist-dept">' + meta.label + '</span>' +
+                        '<span class="hist-frac">' + record.checked + '/' + record.total + '</span>' +
+                        '<span class="hist-time">' + record.time + '</span>' +
+                    '</summary>' +
+                    '<div class="history-detail">' +
+                        '<div class="history-progress"><div class="history-progress-bar" style="width:' + percent + '%; background:' + meta.color + '"></div></div>' +
+                        (record.inspector ? '<p class="hist-field"><strong>ผู้ตรวจสอบ:</strong> ' + escapeHtml(record.inspector) + '</p>' : '') +
+                        (record.note ? '<p class="hist-field"><strong>หมายเหตุ:</strong> ' + escapeHtml(record.note) + '</p>' : '') +
+                        '<ul class="hist-items">' + itemsHtml + '</ul>' +
+                    '</div>' +
+                '</details>';
+        });
+
+        listEl.innerHTML = html;
+    }
+</script>
+
+</body>
+</html>
